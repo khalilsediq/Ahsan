@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoHub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+header{
+    background:#1e1e1e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff3d3d;
+}
+
+input{
+    width:40%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+}
+
+.hero{
+    text-align:center;
+    padding:40px;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:#222;
+    border-radius:10px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card video{
+    width:100%;
+}
+
+.card h3{
+    padding:10px;
+}
+
+footer{
+    background:#1e1e1e;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="logo">VideoHub</div>
+
+<input type="text" id="search" placeholder="Search videos...">
+
+</header>
+
+<section class="hero">
+
+<h1>Watch Amazing Videos</h1>
+<p>Simple HTML/CSS/JavaScript Video Website</p>
+
+</section>
+
+<section class="video-grid" id="videos">
+
+<div class="card">
+<video controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+<h3>Big Buck Bunny</h3>
+</div>
+
+<div class="card">
+<video controls>
+<source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+</video>
+<h3>Bear Video</h3>
+</div>
+
+<div class="card">
+<video controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+<h3>Nature Video</h3>
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 VideoHub | Designed with HTML, CSS & JavaScript</p>
+
+</footer>
+
+<script>
+
+const search=document.getElementById("search");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let title=card.querySelector("h3").innerText.toLowerCase();
+
+if(title.includes(value)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
