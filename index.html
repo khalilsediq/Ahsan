@@ -5,91 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VideoHub</title>
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
-
-body{
-    background:#111;
-    color:white;
-}
-
-header{
-    background:#1e1e1e;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:15px 30px;
-}
-
-.logo{
-    font-size:28px;
-    font-weight:bold;
-    color:#ff3d3d;
-}
-
-input{
-    width:40%;
-    padding:10px;
-    border:none;
-    border-radius:5px;
-}
-
-.hero{
-    text-align:center;
-    padding:40px;
-}
-
-.hero h1{
-    font-size:40px;
-}
-
-.video-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:20px;
-    padding:20px;
-}
-
-.card{
-    background:#222;
-    border-radius:10px;
-    overflow:hidden;
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:scale(1.03);
-}
-
-.card video{
-    width:100%;
-}
-
-.card h3{
-    padding:10px;
-}
-
-footer{
-    background:#1e1e1e;
-    text-align:center;
-    padding:20px;
-    margin-top:30px;
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 
 </head>
 <body>
 
+<a class="skip-link" href="#videos">Skip to content</a>
 <header>
+  <div class="logo">VideoHub</div>
 
-<div class="logo">VideoHub</div>
-
-<input type="text" id="search" placeholder="Search videos...">
+  <div class="header-controls">
+    <input type="text" id="search" placeholder="Search videos..." aria-label="Search videos">
+    <button id="theme-toggle" aria-label="Toggle theme">🌓</button>
+    <button id="playlist-toggle" aria-label="Open playlist">🎵</button>
+  </div>
 
 </header>
 
@@ -100,27 +29,75 @@ footer{
 
 </section>
 
+<section class="upload-section" aria-labelledby="upload-heading">
+  <div class="upload-panel">
+    <div>
+      <p class="upload-label" id="upload-heading">Upload your own video</p>
+      <p class="upload-help">Choose a local MP4 file or drag and drop it onto the box below to add it to your library.</p>
+      <button id="upload-button" type="button">Select Video</button>
+      <input id="upload-input" type="file" accept="video/*" multiple hidden aria-label="Upload video files">
+    </div>
+    <div id="drag-drop-area" class="drag-drop-area" tabindex="0" aria-label="Drag and drop video files here">
+      <p>Drag & Drop Video Here</p>
+      <p class="drop-hint">Supported formats: MP4, WebM, OGG</p>
+    </div>
+  </div>
+</section>
+
+<section class="tool-panel" aria-label="Video controls">
+  <div class="filter-actions">
+    <label class="filter-checkbox"><input type="checkbox" id="favorites-filter"> Favorites only</label>
+    <label for="sort-select">Sort by</label>
+    <select id="sort-select" aria-label="Sort videos">
+      <option value="title">Title</option>
+      <option value="favorites">Favorites</option>
+    </select>
+  </div>
+  <div class="status-summary" aria-live="polite" id="status-message">Browse videos, add favorites, or create a playlist.</div>
+</section>
+
 <section class="video-grid" id="videos">
 
-<div class="card">
-<video controls>
-<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-</video>
-<h3>Big Buck Bunny</h3>
+<div class="card" data-id="vid-1">
+  <div class="media-wrap">
+    <video muted preload="metadata" data-src="https://www.w3schools.com/html/mov_bbb.mp4" poster="">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    <button class="play-overlay" aria-label="Open player">▶</button>
+  </div>
+  <h3>Big Buck Bunny</h3>
+  <div class="card-controls">
+    <button class="fav-btn" aria-pressed="false" title="Add to favorites">♡</button>
+    <button class="add-playlist-btn" title="Add to playlist">＋</button>
+  </div>
 </div>
 
-<div class="card">
-<video controls>
-<source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
-</video>
-<h3>Bear Video</h3>
+<div class="card" data-id="vid-2">
+  <div class="media-wrap">
+    <video muted preload="metadata" data-src="https://www.w3schools.com/html/movie.mp4" poster="">
+      <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+    </video>
+    <button class="play-overlay" aria-label="Open player">▶</button>
+  </div>
+  <h3>Bear Video</h3>
+  <div class="card-controls">
+    <button class="fav-btn" aria-pressed="false" title="Add to favorites">♡</button>
+    <button class="add-playlist-btn" title="Add to playlist">＋</button>
+  </div>
 </div>
 
-<div class="card">
-<video controls>
-<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-</video>
-<h3>Nature Video</h3>
+<div class="card" data-id="vid-3">
+  <div class="media-wrap">
+    <video muted preload="metadata" data-src="https://www.w3schools.com/html/mov_bbb.mp4" poster="">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    <button class="play-overlay" aria-label="Open player">▶</button>
+  </div>
+  <h3>Nature Video</h3>
+  <div class="card-controls">
+    <button class="fav-btn" aria-pressed="false" title="Add to favorites">♡</button>
+    <button class="add-playlist-btn" title="Add to playlist">＋</button>
+  </div>
 </div>
 
 </section>
@@ -131,31 +108,25 @@ footer{
 
 </footer>
 
-<script>
+<aside id="playlist-panel" aria-hidden="true">
+  <h4>Playlist</h4>
+  <ul id="playlist"></ul>
+  <div class="playlist-controls">
+    <button id="clear-playlist">Clear</button>
+  </div>
+</aside>
 
-const search=document.getElementById("search");
+<div id="video-modal" class="hidden" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-content">
+    <button id="modal-close" aria-label="Close player">✕</button>
+    <video id="modal-video" controls></video>
+    <div class="modal-meta">
+      <h3 id="modal-title"></h3>
+    </div>
+  </div>
+</div>
 
-search.addEventListener("keyup",function(){
-
-let value=this.value.toLowerCase();
-
-let cards=document.querySelectorAll(".card");
-
-cards.forEach(card=>{
-
-let title=card.querySelector("h3").innerText.toLowerCase();
-
-if(title.includes(value)){
-card.style.display="block";
-}else{
-card.style.display="none";
-}
-
-});
-
-});
-
-</script>
+<script src="app.js" defer></script>
 
 </body>
 </html>
